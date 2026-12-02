@@ -15,7 +15,7 @@
   <!-- 1. Authentication View (Login Form) -->
   <div id="login-view" class="login-container">
     <div class="login-card">
-      <div class="brand-badge">⚡ Admin Operations</div>
+      <div class="brand-badge">âš¡ Admin Operations</div>
       <h1 class="login-title">ShaadiBanao</h1>
       <p class="login-sub">Sign in with authorized administrator credentials</p>
 
@@ -38,7 +38,7 @@
             type="password"
             id="admin-password"
             class="form-input"
-            placeholder="••••••••••••"
+            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
             required
             autocomplete="current-password"
           />
@@ -67,93 +67,224 @@
           <div class="brand-name">ShaadiBanao</div>
           <div class="brand-tag">Admin Operations</div>
         </div>
-        <button id="btn-close-sidebar" class="mobile-close-btn" title="Close Menu">✕</button>
+        <button id="btn-close-sidebar" class="mobile-close-btn" title="Close Menu">âœ•</button>
       </div>
 
-      <ul class="sidebar-menu">
-        <li class="menu-item">
-          <a class="menu-link active" data-tab="dashboard">
-            <span class="menu-icon">📊</span>
-            <span>Dashboard Overview</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a class="menu-link" data-tab="approvals">
-            <span class="menu-icon">⏳</span>
-            <span>Pending Approvals</span>
-            <span id="badge-pending-count" class="menu-badge pulse">0</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a class="menu-link" data-tab="pandits">
-            <span class="menu-icon">🕉️</span>
-            <span>Pandit Services</span>
-            <span id="badge-pandits-count" class="menu-badge" style="display:none;">0</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a class="menu-link" data-tab="verifications">
-            <span class="menu-icon">🪪</span>
-            <span>Identity & Aadhaar</span>
-            <span id="badge-verif-count" class="menu-badge" style="display:none;">0</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a class="menu-link" data-tab="bookings">
-            <span class="menu-icon">🪔</span>
-            <span>Ceremony Bookings</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a class="menu-link" data-tab="community">
-            <span class="menu-icon">📸</span>
-            <span>Community Feed</span>
-            <span id="badge-posts-count" class="menu-badge" style="display:none;">0</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a class="menu-link" data-tab="users">
-            <span class="menu-icon">👥</span>
-            <span>User Accounts</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a class="menu-link" data-tab="profiles">
-            <span class="menu-icon">🛡️</span>
-            <span>Profile Moderation</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a class="menu-link" data-tab="memberships">
-            <span class="menu-icon">💎</span>
-            <span>Memberships & Plans</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a class="menu-link" data-tab="reports">
-            <span class="menu-icon">⚠️</span>
-            <span>Trust & Safety</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a class="menu-link" data-tab="banners">
-            <span class="menu-icon">🖼️</span>
-            <span>Public Banners</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a class="menu-link" data-tab="audit">
-            <span class="menu-icon">📜</span>
-            <span>Admin Audit Logs</span>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a class="menu-link" data-tab="system">
-            <span class="menu-icon">⚙️</span>
-            <span>System Config</span>
-          </a>
-        </li>
-      </ul>
+      <!-- Search Input for Quick Navigation -->
+      <div class="sidebar-search-box">
+        <input type="text" id="sidebar-search" class="sidebar-search-input" placeholder="ðŸ” Search sections..." autocomplete="off">
+      </div>
+
+      <div class="sidebar-menu-scroll" style="overflow-y: auto; flex: 1; padding: 0 10px 16px;">
+        <!-- GROUP 1: CORE OPERATIONS -->
+        <div class="menu-group expanded" data-group="core">
+          <div class="menu-group-header" onclick="toggleMenuGroup(this)">
+            <span class="group-title">Core Operations</span>
+            <span class="group-chevron">â–¾</span>
+          </div>
+          <ul class="group-items">
+            <li class="menu-item">
+              <a class="menu-link active" data-tab="dashboard">
+                <span class="menu-icon">ðŸ“Š</span>
+                <span>Dashboard Overview</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="approvals">
+                <span class="menu-icon">â³</span>
+                <span>Pending Approvals</span>
+                <span id="badge-pending-count" class="menu-badge pulse">0</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="users">
+                <span class="menu-icon">ðŸ‘¥</span>
+                <span>User Accounts</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="profiles">
+                <span class="menu-icon">ðŸ›¡ï¸</span>
+                <span>Profile Moderation</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- GROUP 2: PANDIT & CEREMONIES -->
+        <div class="menu-group expanded" data-group="pandits">
+          <div class="menu-group-header" onclick="toggleMenuGroup(this)">
+            <span class="group-title">Pandit &amp; Ceremonies</span>
+            <span class="group-chevron">â–¾</span>
+          </div>
+          <ul class="group-items">
+            <li class="menu-item">
+              <a class="menu-link" data-tab="pandits">
+                <span class="menu-icon">ðŸ•‰ï¸</span>
+                <span>Verified Pandits</span>
+                <span id="badge-pandits-count" class="menu-badge" style="display:none;">0</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="book-my-pandit">
+                <span class="menu-icon">ðŸ“‹</span>
+                <span>Book My Pandit Requests</span>
+                <span id="badge-bmp-count" class="menu-badge" style="display:none; background:#d97706;">0</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="bookings">
+                <span class="menu-icon">ðŸª”</span>
+                <span>Ceremony Bookings</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="withdrawals">
+                <span class="menu-icon">ðŸ’¸</span>
+                <span>Pandit Withdrawals</span>
+                <span id="badge-withdrawals-count" class="menu-badge" style="display:none; background:#10b981;">0</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="verifications">
+                <span class="menu-icon">ðŸªª</span>
+                <span>Identity &amp; Aadhaar</span>
+                <span id="badge-verif-count" class="menu-badge" style="display:none;">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- GROUP 3: MONETIZATION & CATALOG -->
+        <div class="menu-group expanded" data-group="monetization">
+          <div class="menu-group-header" onclick="toggleMenuGroup(this)">
+            <span class="group-title">Plans &amp; Monetization</span>
+            <span class="group-chevron">â–¾</span>
+          </div>
+          <ul class="group-items">
+            <li class="menu-item">
+              <a class="menu-link" data-tab="memberships">
+                <span class="menu-icon">ðŸ’Ž</span>
+                <span>Memberships &amp; Plans</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="payments">
+                <span class="menu-icon">ðŸ’³</span>
+                <span>Payments &amp; Transactions</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="services">
+                <span class="menu-icon">ðŸ› ï¸</span>
+                <span>Services &amp; Rates</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="categories">
+                <span class="menu-icon">ðŸ·ï¸</span>
+                <span>Ceremony Categories</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- GROUP 4: COMMUNICATION & COMMUNITY -->
+        <div class="menu-group expanded" data-group="communication">
+          <div class="menu-group-header" onclick="toggleMenuGroup(this)">
+            <span class="group-title">Communication &amp; Support</span>
+            <span class="group-chevron">â–¾</span>
+          </div>
+          <ul class="group-items">
+            <li class="menu-item">
+              <a class="menu-link" data-tab="chat-management">
+                <span class="menu-icon">ðŸ’¬</span>
+                <span>Chat &amp; Conversations</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="calls-management">
+                <span class="menu-icon">ðŸ“ž</span>
+                <span>Audio &amp; Video Calls</span>
+                <span id="badge-calls-count" class="menu-badge" style="display:none; background:#10b981;">0</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="help-support">
+                <span class="menu-icon">ðŸŽ§</span>
+                <span>Help &amp; Support</span>
+                <span id="badge-support-count" class="menu-badge" style="display:none; background:#3b82f6;">0</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="notifications">
+                <span class="menu-icon">ðŸ“¢</span>
+                <span>Push Notifications</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="community">
+                <span class="menu-icon">ðŸ“¸</span>
+                <span>Community Feed</span>
+                <span id="badge-posts-count" class="menu-badge" style="display:none;">0</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="banners">
+                <span class="menu-icon">ðŸ–¼ï¸</span>
+                <span>Public Banners</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- GROUP 5: SYSTEM & SAFETY -->
+        <div class="menu-group expanded" data-group="system">
+          <div class="menu-group-header" onclick="toggleMenuGroup(this)">
+            <span class="group-title">System &amp; Safety</span>
+            <span class="group-chevron">â–¾</span>
+          </div>
+          <ul class="group-items">
+            <li class="menu-item">
+              <a class="menu-link" data-tab="reports">
+                <span class="menu-icon">âš ï¸</span>
+                <span>Trust &amp; Safety</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="audit">
+                <span class="menu-icon">ðŸ“œ</span>
+                <span>Admin Audit Trail</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="settings">
+                <span class="menu-icon">âš™ï¸</span>
+                <span>System &amp; Chat Rules</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="system">
+                <span class="menu-icon">ðŸ©º</span>
+                <span>System Health</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="error-monitoring">
+                <span class="menu-icon">ðŸš¨</span>
+                <span>Error Monitoring</span>
+                <span id="badge-errors-count" class="menu-badge" style="display:none; background:#ef4444;">0</span>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a class="menu-link" data-tab="database-monitoring">
+                <span class="menu-icon">ðŸ—„ï¸</span>
+                <span>Database Monitoring</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
 
       <div class="sidebar-footer">
         <div class="admin-profile-pill">
@@ -163,7 +294,7 @@
             <div class="admin-role">Super Administrator</div>
           </div>
         </div>
-        <button id="btn-logout" class="btn-logout" title="Sign Out">✕</button>
+        <button id="btn-logout" class="btn-logout" title="Sign Out">âœ•</button>
       </div>
     </aside>
 
@@ -172,8 +303,13 @@
       <!-- Top Navigation Header -->
       <header class="topbar">
         <div class="topbar-left">
-          <button id="btn-toggle-sidebar" class="menu-hamburger" title="Toggle Navigation">☰</button>
+          <button id="btn-toggle-sidebar" class="menu-hamburger" title="Toggle Navigation">â˜°</button>
           <div class="page-title-area">
+            <div class="admin-breadcrumbs">
+              <span class="crumb-home" onclick="navigateToTab('dashboard')">ðŸ  Home</span>
+              <span class="crumb-sep">/</span>
+              <span id="crumb-current" class="crumb-active">Dashboard</span>
+            </div>
             <h2 id="current-page-title" class="current-page-title">Dashboard Overview</h2>
             <p id="current-page-desc" class="current-page-desc">Real-time statistics & verification status</p>
           </div>
@@ -182,7 +318,7 @@
         <div class="topbar-right">
           <div class="live-clock" id="live-clock">--:--:--</div>
           <button id="btn-refresh-data" class="btn-refresh" title="Refresh Live Data">
-            <span>⟳ Refresh</span>
+            <span>âŸ³ Refresh</span>
           </button>
         </div>
       </header>
@@ -197,7 +333,7 @@
             <div class="stat-card">
               <div class="stat-header">
                 <span class="stat-label">Total Registered Users</span>
-                <span class="stat-icon">👥</span>
+                <span class="stat-icon">ðŸ‘¥</span>
               </div>
               <div class="stat-value" id="stat-total-users">-</div>
               <div class="stat-sub">Across MongoDB cluster</div>
@@ -206,7 +342,7 @@
             <div class="stat-card stat-card-highlight">
               <div class="stat-header">
                 <span class="stat-label">Pending Approvals</span>
-                <span class="stat-icon">⏳</span>
+                <span class="stat-icon">â³</span>
               </div>
               <div class="stat-value text-amber" id="stat-pending-approvals">-</div>
               <div class="stat-sub">Awaiting admin review</div>
@@ -215,7 +351,7 @@
             <div class="stat-card">
               <div class="stat-header">
                 <span class="stat-label">Approved Members</span>
-                <span class="stat-icon">✅</span>
+                <span class="stat-icon">âœ…</span>
               </div>
               <div class="stat-value text-green" id="stat-approved-users">-</div>
               <div class="stat-sub">Full matrimonial access</div>
@@ -224,7 +360,7 @@
             <div class="stat-card">
               <div class="stat-header">
                 <span class="stat-label">Rejected / Changes</span>
-                <span class="stat-icon">❌</span>
+                <span class="stat-icon">âŒ</span>
               </div>
               <div class="stat-value text-red" id="stat-rejected-users">-</div>
               <div class="stat-sub">Blocked from search/chat</div>
@@ -233,7 +369,7 @@
             <div class="stat-card">
               <div class="stat-header">
                 <span class="stat-label">Suspended Accounts</span>
-                <span class="stat-icon">🚫</span>
+                <span class="stat-icon">ðŸš«</span>
               </div>
               <div class="stat-value text-muted" id="stat-suspended-users">-</div>
               <div class="stat-sub">Blocked by trust & safety</div>
@@ -242,7 +378,7 @@
             <div class="stat-card">
               <div class="stat-header">
                 <span class="stat-label">Paid Memberships</span>
-                <span class="stat-icon">💎</span>
+                <span class="stat-icon">ðŸ’Ž</span>
               </div>
               <div class="stat-value" id="stat-active-memberships">-</div>
               <div class="stat-sub">Silver, Gold, Platinum</div>
@@ -251,7 +387,7 @@
             <div class="stat-card">
               <div class="stat-header">
                 <span class="stat-label">Pending Photo Verification</span>
-                <span class="stat-icon">🛡️</span>
+                <span class="stat-icon">ðŸ›¡ï¸</span>
               </div>
               <div class="stat-value" id="stat-pending-verifications">-</div>
               <div class="stat-sub">Submitted identity proofs</div>
@@ -260,7 +396,7 @@
             <div class="stat-card">
               <div class="stat-header">
                 <span class="stat-label">Open Safety Reports</span>
-                <span class="stat-icon">⚠️</span>
+                <span class="stat-icon">âš ï¸</span>
               </div>
               <div class="stat-value text-amber" id="stat-open-reports">-</div>
               <div class="stat-sub">Flagged member disputes</div>
@@ -269,7 +405,7 @@
             <div class="stat-card">
               <div class="stat-header">
                 <span class="stat-label">Total Pandits</span>
-                <span class="stat-icon">🕉️</span>
+                <span class="stat-icon">ðŸ•‰ï¸</span>
               </div>
               <div class="stat-value" id="stat-total-pandits">-</div>
               <div class="stat-sub">Registered service providers</div>
@@ -278,7 +414,7 @@
             <div class="stat-card">
               <div class="stat-header">
                 <span class="stat-label">Pending Pandits</span>
-                <span class="stat-icon">⏳</span>
+                <span class="stat-icon">â³</span>
               </div>
               <div class="stat-value text-amber" id="stat-pending-pandits">-</div>
               <div class="stat-sub">Awaiting verification</div>
@@ -287,7 +423,7 @@
             <div class="stat-card">
               <div class="stat-header">
                 <span class="stat-label">Ceremony Bookings</span>
-                <span class="stat-icon">🪔</span>
+                <span class="stat-icon">ðŸª”</span>
               </div>
               <div class="stat-value" id="stat-total-bookings">-</div>
               <div class="stat-sub">Weddings, pujas, consultations</div>
@@ -296,7 +432,7 @@
             <div class="stat-card">
               <div class="stat-header">
                 <span class="stat-label">Pending Community Posts</span>
-                <span class="stat-icon">📸</span>
+                <span class="stat-icon">ðŸ“¸</span>
               </div>
               <div class="stat-value text-amber" id="stat-pending-posts">-</div>
               <div class="stat-sub">User stories awaiting review</div>
@@ -308,7 +444,7 @@
             <div class="banner-text">
               <strong>Action Required:</strong> <span id="banner-count">0</span> new applicant registrations are waiting for your approval.
             </div>
-            <button class="btn-primary btn-sm" onclick="navigateToTab('approvals')">Review Pending Approvals →</button>
+            <button class="btn-primary btn-sm" onclick="navigateToTab('approvals')">Review Pending Approvals â†’</button>
           </div>
 
           <!-- Recent Activity Two-Column Grid -->
@@ -317,7 +453,7 @@
             <div class="panel-card">
               <div class="panel-header">
                 <h3 class="panel-title">Recent Registrations</h3>
-                <button class="btn-link" onclick="navigateToTab('users')">View All →</button>
+                <button class="btn-link" onclick="navigateToTab('users')">View All â†’</button>
               </div>
               <div class="table-wrap">
                 <table class="data-table">
@@ -342,7 +478,7 @@
             <div class="panel-card">
               <div class="panel-header">
                 <h3 class="panel-title">Recent Administrative Audit Logs</h3>
-                <button class="btn-link" onclick="navigateToTab('audit')">View All →</button>
+                <button class="btn-link" onclick="navigateToTab('audit')">View All â†’</button>
               </div>
               <div class="table-wrap">
                 <table class="data-table">
@@ -447,7 +583,7 @@
             </div>
 
             <div class="toolbar-right">
-              <button id="btn-refresh-users" class="btn-secondary">⟳ Refresh List</button>
+              <button id="btn-refresh-users" class="btn-secondary">âŸ³ Refresh List</button>
             </div>
           </div>
 
@@ -540,7 +676,7 @@
             <div class="tier-card free">
               <div class="tier-badge">BASIC</div>
               <h3 class="tier-title">Free Member</h3>
-              <div class="tier-price">₹0</div>
+              <div class="tier-price">â‚¹0</div>
               <ul class="tier-features">
                 <li>Create matrimonial profile</li>
                 <li>Send unlimited interests</li>
@@ -552,7 +688,7 @@
             <div class="tier-card silver">
               <div class="tier-badge">SILVER</div>
               <h3 class="tier-title">Silver Tier</h3>
-              <div class="tier-price">₹1,499 / 30d</div>
+              <div class="tier-price">â‚¹1,499 / 30d</div>
               <ul class="tier-features">
                 <li>Everything in Free</li>
                 <li>25 Direct contact disclosures</li>
@@ -564,7 +700,7 @@
             <div class="tier-card gold">
               <div class="tier-badge">GOLD POPULAR</div>
               <h3 class="tier-title">Gold Tier</h3>
-              <div class="tier-price">₹2,999 / 90d</div>
+              <div class="tier-price">â‚¹2,999 / 90d</div>
               <ul class="tier-features">
                 <li>Everything in Silver</li>
                 <li>60 Direct contact disclosures</li>
@@ -576,7 +712,7 @@
             <div class="tier-card platinum">
               <div class="tier-badge">VIP PLATINUM</div>
               <h3 class="tier-title">Platinum Tier</h3>
-              <div class="tier-price">₹5,499 / 180d</div>
+              <div class="tier-price">â‚¹5,499 / 180d</div>
               <ul class="tier-features">
                 <li>Unlimited contact disclosures</li>
                 <li>Featured on homepage recommendations</li>
@@ -824,7 +960,7 @@
                   <option value="verified">Verified Only</option>
                   <option value="rejected">Rejected</option>
                 </select>
-                <button class="btn-primary btn-sm" onclick="loadPandits()">⟳ Refresh Pandits</button>
+                <button class="btn-primary btn-sm" onclick="loadPandits()">âŸ³ Refresh Pandits</button>
               </div>
             </div>
 
@@ -867,7 +1003,7 @@
                   <option value="verified">Verified</option>
                   <option value="rejected">Rejected</option>
                 </select>
-                <button class="btn-primary btn-sm" onclick="loadVerifications()">⟳ Refresh Queue</button>
+                <button class="btn-primary btn-sm" onclick="loadVerifications()">âŸ³ Refresh Queue</button>
               </div>
             </div>
 
@@ -911,7 +1047,7 @@
                   <option value="completed">Completed</option>
                   <option value="cancelled">Cancelled</option>
                 </select>
-                <button class="btn-primary btn-sm" onclick="loadBookings()">⟳ Refresh Bookings</button>
+                <button class="btn-primary btn-sm" onclick="loadBookings()">âŸ³ Refresh Bookings</button>
               </div>
             </div>
 
@@ -955,7 +1091,7 @@
                   <option value="pending">Pending Review</option>
                   <option value="rejected">Rejected</option>
                 </select>
-                <button class="btn-primary btn-sm" onclick="loadCommunityPosts()">⟳ Refresh Feed</button>
+                <button class="btn-primary btn-sm" onclick="loadCommunityPosts()">âŸ³ Refresh Feed</button>
               </div>
             </div>
 
@@ -991,7 +1127,7 @@
                 <h3 class="panel-title">Upload Public Promotional Banner (Cloudinary)</h3>
                 <p class="panel-subtitle">Upload matrimonial banners and public celebration images directly to Cloudinary with secure verification.</p>
               </div>
-              <span class="badge badge-success">☁️ Cloudinary Verified Gateway</span>
+              <span class="badge badge-success">â˜ï¸ Cloudinary Verified Gateway</span>
             </div>
 
             <div style="padding: 16px;">
@@ -1012,12 +1148,12 @@
                 </div>
 
                 <div class="form-group" style="margin-bottom: 16px;">
-                  <label class="form-label">Banner Image (Recommended: 1200 × 600 px, 2:1 ratio, JPG/PNG/WebP, max 5MB) *</label>
+                  <label class="form-label">Banner Image (Recommended: 1200 Ã— 600 px, 2:1 ratio, JPG/PNG/WebP, max 5MB) *</label>
                   <input type="file" id="banner-file-input" accept="image/jpeg,image/png,image/webp" style="display: none;" onchange="handleBannerFileSelected(event)" />
                   <div id="banner-dropzone" onclick="document.getElementById('banner-file-input').click();" style="border: 2px dashed #C9A24B; border-radius: 8px; padding: 24px; text-align: center; cursor: pointer; background: #FAF7F2;">
-                    <div style="font-size: 28px; margin-bottom: 6px;">🖼️</div>
+                    <div style="font-size: 28px; margin-bottom: 6px;">ðŸ–¼ï¸</div>
                     <div style="font-weight: 700; color: #7A1F3D;">Click to select banner image or drag file here</div>
-                    <div style="font-size: 12px; color: #666; margin-top: 4px;">Recommended: 1200 × 600 px (2:1 aspect ratio) • Max size 5 MB • Auto-optimized with Cloudinary</div>
+                    <div style="font-size: 12px; color: #666; margin-top: 4px;">Recommended: 1200 Ã— 600 px (2:1 aspect ratio) â€¢ Max size 5 MB â€¢ Auto-optimized with Cloudinary</div>
                   </div>
                   <div id="banner-preview-box" style="display: none; margin-top: 12px;">
                     <img id="banner-preview-img" style="max-height: 180px; border-radius: 8px; border: 1px solid #ddd;" />
@@ -1027,7 +1163,7 @@
 
                 <div style="display: flex; gap: 12px; align-items: center;">
                   <button type="submit" id="btn-submit-banner" class="btn-primary">
-                    <span>☁️ Upload to Cloudinary & Publish</span>
+                    <span>â˜ï¸ Upload to Cloudinary & Publish</span>
                   </button>
                   <span id="banner-upload-msg" style="font-size: 13px; font-weight: 600;"></span>
                 </div>
@@ -1041,10 +1177,631 @@
                 <h3 class="panel-title">Home-screen Banners</h3>
                 <p class="panel-subtitle">Active banners show on the app Home screen (highest priority first). Disable, replace or delete them here.</p>
               </div>
-              <button class="btn-primary btn-sm" onclick="loadBanners()">⟳ Refresh Banners</button>
+              <button class="btn-primary btn-sm" onclick="loadBanners()">âŸ³ Refresh Banners</button>
             </div>
             <div style="padding: 16px;" id="banners-grid">
               <div class="table-empty">Loading banners...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: BOOK MY PANDIT REQUESTS (CUSTOM BOOKINGS) -->
+        <!-- ============================================== -->
+        <section id="tab-book-my-pandit" class="dashboard-section" style="display: none;">
+          <div class="panel-card">
+            <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="panel-title">ðŸ“‹ Book My Pandit Requests</h3>
+                <p class="panel-subtitle">Customer requests from mobile app with customer name, phone, selected puja, date, time, address, and pandit assignment status</p>
+              </div>
+              <div class="table-actions" style="display: flex; gap: 8px;">
+                <select id="bmp-filter-status" class="form-select" style="height: 36px; font-size: 13px;" onchange="loadBookMyPanditRequests()">
+                  <option value="all">All Statuses</option>
+                  <option value="requested">Pending Assignment</option>
+                  <option value="assigned">Assigned to Pandit</option>
+                  <option value="accepted">Accepted / Confirmed</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+                <button class="btn-primary btn-sm" onclick="loadBookMyPanditRequests()">âŸ³ Refresh Requests</button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ref #</th>
+                    <th>Customer Name &amp; Phone</th>
+                    <th>Selected Puja / Service</th>
+                    <th>Date &amp; Time</th>
+                    <th>Venue &amp; Location</th>
+                    <th>Assigned Pandit</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Actions &amp; Assignment</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-book-my-pandit">
+                  <tr><td colspan="9" class="text-center py-6">Loading booking requests...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: PAYMENTS & FINANCIAL TRANSACTIONS -->
+        <!-- ============================================== -->
+        <section id="tab-payments" class="dashboard-section" style="display: none;">
+          <div class="panel-card">
+            <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="panel-title">ðŸ’³ Payments &amp; Subscriptions Ledger</h3>
+                <p class="panel-subtitle">Google Play Billing, Razorpay transactions, membership fees, and puja dakshina ledger</p>
+              </div>
+              <button class="btn-primary btn-sm" onclick="loadPayments()">âŸ³ Refresh Payments</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order ID / Payment ID</th>
+                    <th>User / Customer</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Gateway</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-payments">
+                  <tr><td colspan="7" class="text-center py-6">Loading payments...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: SERVICES & CEREMONY RATES CATALOG -->
+        <!-- ============================================== -->
+        <section id="tab-services" class="dashboard-section" style="display: none;">
+          <div class="panel-card" style="margin-bottom: 20px;">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">ðŸ› ï¸ Services &amp; Dakshina Catalog</h3>
+                <p class="panel-subtitle">Manage available Vedic ceremonies, standard durations, and dakshina rates</p>
+              </div>
+              <button class="btn-primary btn-sm" onclick="loadServicesCatalog()">âŸ³ Refresh Services</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Service ID</th>
+                    <th>Ceremony Name</th>
+                    <th>Type</th>
+                    <th>Duration</th>
+                    <th>Standard Dakshina (â‚¹)</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-services">
+                  <tr><td colspan="7" class="text-center py-6">Loading services...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: CATEGORIES -->
+        <!-- ============================================== -->
+        <section id="tab-categories" class="dashboard-section" style="display: none;">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">ðŸ·ï¸ Ceremony &amp; Service Categories</h3>
+                <p class="panel-subtitle">Categories classification for app browsing and search</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Category ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Icon</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-categories">
+                  <tr><td colspan="4" class="text-center py-6">Loading categories...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: PUSH NOTIFICATIONS BROADCAST -->
+        <!-- ============================================== -->
+        <section id="tab-notifications" class="dashboard-section" style="display: none;">
+          <div class="panel-card" style="margin-bottom: 20px; max-width: 800px;">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">ðŸ“¢ Broadcast Push Notification</h3>
+                <p class="panel-subtitle">Send instant notification via Firebase Cloud Messaging to all or targeted mobile devices</p>
+              </div>
+            </div>
+            <div style="padding: 16px;">
+              <form id="form-broadcast-notification" onsubmit="event.preventDefault(); sendBroadcastNotification();">
+                <div class="form-group" style="margin-bottom: 12px;">
+                  <label class="form-label" style="font-weight: 600;">Notification Title *</label>
+                  <input type="text" id="notif-title" class="form-input" placeholder="e.g. à¤¶à¥à¤­ à¤µà¤¿à¤µà¤¾à¤¹ à¤‰à¤¤à¥à¤¸à¤µ â€¢ ShaadiBanao Special Offer" required />
+                </div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                  <label class="form-label" style="font-weight: 600;">Notification Body *</label>
+                  <textarea id="notif-body" class="form-textarea" rows="3" placeholder="Enter notification message text..." required></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom: 16px;">
+                  <label class="form-label" style="font-weight: 600;">Target Audience</label>
+                  <select id="notif-audience" class="form-select">
+                    <option value="all">All Active Users</option>
+                    <option value="pandits">Approved Pandits Only</option>
+                    <option value="unverified">Pending Verification Users</option>
+                  </select>
+                </div>
+                <button type="submit" id="btn-send-notif" class="btn-primary">
+                  <span>ðŸ“¢ Send Push Broadcast</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: HELP & SUPPORT INQUIRIES -->
+        <!-- ============================================== -->
+        <section id="tab-help-support" class="dashboard-section" style="display: none;">
+          <div class="panel-card">
+            <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="panel-title">ðŸŽ§ Customer Help &amp; Support Inquiries</h3>
+                <p class="panel-subtitle">Official Contact: 8076168502 â€¢ shaadibanao.urbanpower@gmail.com â€¢ Inquiries submitted from mobile app</p>
+              </div>
+              <button class="btn-primary btn-sm" onclick="loadSupportInquiries()">âŸ³ Refresh Inquiries</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ticket #</th>
+                    <th>User Name</th>
+                    <th>Phone / Email</th>
+                    <th>Category</th>
+                    <th>Message / Query</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Resolution</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-support-inquiries">
+                  <tr><td colspan="8" class="text-center py-6">Loading customer inquiries...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: CHAT & CONVERSATIONS MANAGEMENT -->
+        <!-- ============================================== -->
+        <section id="tab-chat-management" class="dashboard-section" style="display: none;">
+          <div class="panel-card">
+            <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="panel-title">ðŸ’¬ Matrimonial Chat &amp; Conversations</h3>
+                <p class="panel-subtitle">Real-time conversations, female free chat tracking, male subscription entitlements &amp; safety abuse moderation</p>
+              </div>
+              <div class="table-actions" style="display: flex; gap: 8px;">
+                <input type="text" id="chat-search-input" class="form-input" placeholder="ðŸ” Search participant name/email..." style="width: 250px; height: 36px; font-size: 13px;" onkeyup="handleChatSearch(event)">
+                <button class="btn-primary btn-sm" onclick="loadChatConversations()">âŸ³ Refresh Chats</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Participant 1</th>
+                    <th>Participant 2</th>
+                    <th>Chat Type / Entitlement</th>
+                    <th>Total Messages</th>
+                    <th>Last Message Preview</th>
+                    <th>Last Active</th>
+                    <th>Moderation &amp; Controls</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-chat-conversations">
+                  <tr><td colspan="7" class="text-center py-6">Loading conversations...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: AUDIO & VIDEO CALLS MANAGEMENT -->
+        <!-- ============================================== -->
+        <section id="tab-calls-management" class="dashboard-section" style="display: none;">
+          <div class="panel-card">
+            <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="panel-title">ðŸ“ž Audio &amp; Video Calls &amp; Consultations</h3>
+                <p class="panel-subtitle">Real-time WebRTC session oversight, duration tracking, Pandit consultation billing, and platform commission splits</p>
+              </div>
+              <div class="table-actions" style="display: flex; gap: 8px;">
+                <select id="call-filter-type" class="form-select" style="height: 36px; font-size: 13px;" onchange="loadCallsList()">
+                  <option value="all">All Calls</option>
+                  <option value="audio">Audio Calls Only</option>
+                  <option value="video">Video Calls Only</option>
+                  <option value="pandit">Pandit Consultations</option>
+                  <option value="missed">Missed / Unanswered</option>
+                  <option value="ended">Completed Sessions</option>
+                </select>
+                <button class="btn-primary btn-sm" onclick="loadCallsList()">âŸ³ Refresh Calls</button>
+              </div>
+            </div>
+
+            <!-- Call Summary Metrics -->
+            <div class="stats-grid" style="margin-bottom: 20px;">
+              <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">ðŸ“ž</div>
+                <div>
+                  <div class="stat-label">Total Calls</div>
+                  <div class="stat-value" id="stat-total-calls">0</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">â±ï¸</div>
+                <div>
+                  <div class="stat-label">Total Duration</div>
+                  <div class="stat-value" id="stat-total-call-duration">0 min</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">â‚¹</div>
+                <div>
+                  <div class="stat-label">Call Revenue</div>
+                  <div class="stat-value" id="stat-total-call-revenue">â‚¹0</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(212, 175, 55, 0.15); color: #D4AF37;">ðŸ•‰ï¸</div>
+                <div>
+                  <div class="stat-label">Pandit Earnings</div>
+                  <div class="stat-value" id="stat-total-pandit-call-earnings">â‚¹0</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Session ID</th>
+                    <th>Caller</th>
+                    <th>Receiver</th>
+                    <th>Pandit Consultation</th>
+                    <th>Call Type</th>
+                    <th>Duration</th>
+                    <th>Amount Paid</th>
+                    <th>Status</th>
+                    <th>Date &amp; Time</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-calls-list">
+                  <tr><td colspan="9" class="text-center py-6">Loading call records...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: SETTINGS & CHAT RULES CONTROL -->
+        <!-- ============================================== -->
+        <section id="tab-settings" class="dashboard-section" style="display: none;">
+          <div class="panel-card" style="max-width: 900px;">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">âš™ï¸ System Configuration &amp; Chat Rules Control Center</h3>
+                <p class="panel-subtitle">Control Free Female-to-Male Chat, Paid Plans, Calling Rates, Support Hotlines, and Commission Splits</p>
+              </div>
+              <button class="btn-primary btn-sm" onclick="loadSettings()">âŸ³ Reload Settings</button>
+            </div>
+
+            <div style="padding: 16px 0;">
+              <!-- 1. OFFICIAL CONTACT DETAILS -->
+              <h4 style="font-size: 15px; color: var(--gold-accent-light); margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">ðŸ“ž Official Support &amp; Contact Information</h4>
+              <div class="two-col-grid" style="margin-bottom: 16px; gap: 16px;">
+                <div class="form-group">
+                  <label class="form-label" style="font-weight: 600;">Official Support Phone</label>
+                  <input type="text" id="setting-phone" class="form-input" value="8076168502">
+                  <small class="text-muted">Opens phone dialer on Android (Required: 8076168502)</small>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="font-weight: 600;">Official Support WhatsApp</label>
+                  <input type="text" id="setting-whatsapp" class="form-input" value="8076168502">
+                  <small class="text-muted">Direct WhatsApp chat link (Configured: 8076168502)</small>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom: 24px;">
+                <label class="form-label" style="font-weight: 600;">Official Support Email</label>
+                <input type="text" id="setting-email" class="form-input" value="shaadibanao.urbanpower@gmail.com">
+                <small class="text-muted">Opens email application (Required: shaadibanao.urbanpower@gmail.com)</small>
+              </div>
+
+              <!-- 2. CHAT & MESSAGING RULES -->
+              <h4 style="font-size: 15px; color: var(--gold-accent-light); margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">ðŸ’¬ Chat Rules &amp; Monetization Policies</h4>
+              <div class="two-col-grid" style="margin-bottom: 16px; gap: 16px;">
+                <div class="form-group" style="background: rgba(16, 185, 129, 0.08); padding: 12px; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.2);">
+                  <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600;">
+                    <input type="checkbox" id="setting-female-free-chat" checked style="width: 18px; height: 18px; accent-color: #10b981;">
+                    <span>Enable Female-to-Male Free Chat</span>
+                  </label>
+                  <p class="text-muted text-xs" style="margin-top: 6px; margin-left: 28px;">Female users can start conversations &amp; message male candidates completely free (0 plan / 0 coins).</p>
+                </div>
+
+                <div class="form-group" style="background: rgba(217, 119, 6, 0.08); padding: 12px; border-radius: 8px; border: 1px solid rgba(217, 119, 6, 0.2);">
+                  <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600;">
+                    <input type="checkbox" id="setting-male-paid-chat" checked style="width: 18px; height: 18px; accent-color: #d97706;">
+                    <span>Require Paid Plan for Male Messaging</span>
+                  </label>
+                  <p class="text-muted text-xs" style="margin-top: 6px; margin-left: 28px;">Male users require an active Plus or Premium subscription to initiate new conversations.</p>
+                </div>
+              </div>
+
+              <div class="two-col-grid" style="margin-bottom: 16px; gap: 16px;">
+                <div class="form-group" style="background: rgba(59, 130, 246, 0.08); padding: 12px; border-radius: 8px; border: 1px solid rgba(59, 130, 246, 0.2);">
+                  <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600;">
+                    <input type="checkbox" id="setting-male-free-reply" style="width: 18px; height: 18px; accent-color: #3b82f6;">
+                    <span>Allow Male Free Reply to Female-Initiated Chats</span>
+                  </label>
+                  <p class="text-muted text-xs" style="margin-top: 6px; margin-left: 28px;">When female initiates chat, male can reply without immediately requiring paid plan.</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" style="font-weight: 600;">Male Free Message Trial Limit</label>
+                  <input type="number" id="setting-male-free-limit" class="form-input" value="1" min="0">
+                  <small class="text-muted">1 = 1 free message before Plus/Premium plan required</small>
+                </div>
+              </div>
+
+              <!-- 2B. PANDIT CHAT, WHATSAPP PRIVACY & ELIGIBILITY -->
+              <h4 style="font-size: 15px; color: var(--gold-accent-light); margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">ðŸ•‰ï¸ Pandit Free Chat, Paid Rules &amp; WhatsApp Privacy</h4>
+              <div class="two-col-grid" style="margin-bottom: 16px; gap: 16px;">
+                <div class="form-group" style="background: rgba(16, 185, 129, 0.08); padding: 12px; border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.2);">
+                  <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600;">
+                    <input type="checkbox" id="setting-pandit-free-chat" checked style="width: 18px; height: 18px; accent-color: #10b981;">
+                    <span>Enable One Free Introductory Pandit Chat</span>
+                  </label>
+                  <p class="text-muted text-xs" style="margin-top: 6px; margin-left: 28px;">Allows eligible users one free introductory chat per approved Pandit.</p>
+                </div>
+
+                <div class="form-group" style="background: rgba(217, 119, 6, 0.08); padding: 12px; border-radius: 8px; border: 1px solid rgba(217, 119, 6, 0.2);">
+                  <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600;">
+                    <input type="checkbox" id="setting-pandit-paid-chat" checked style="width: 18px; height: 18px; accent-color: #d97706;">
+                    <span>Require Subscription / Payment After Free Intro Chat</span>
+                  </label>
+                  <p class="text-muted text-xs" style="margin-top: 6px; margin-left: 28px;">Enforces active Plus/Premium plan or verified consultation fee after intro limit.</p>
+                </div>
+              </div>
+
+              <div class="two-col-grid" style="margin-bottom: 16px; gap: 16px;">
+                <div class="form-group">
+                  <label class="form-label" style="font-weight: 600;">Free Introductory Messages Per Pandit</label>
+                  <input type="number" id="setting-pandit-free-limit" class="form-input" value="1" min="0">
+                  <small class="text-muted">Default 1 introductory message per user+pandit pair</small>
+                </div>
+
+                <div class="form-group" style="background: rgba(139, 92, 246, 0.08); padding: 12px; border-radius: 8px; border: 1px solid rgba(139, 92, 246, 0.2);">
+                  <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600;">
+                    <input type="checkbox" id="setting-female-free-pandit-chat" style="width: 18px; height: 18px; accent-color: #8b5cf6;">
+                    <span>Exempt Female Accounts from Paid Pandit Chat</span>
+                  </label>
+                  <p class="text-muted text-xs" style="margin-top: 6px; margin-left: 28px;">Keep unchecked so paid consultation rules apply cleanly after free intro.</p>
+                </div>
+              </div>
+
+              <div class="two-col-grid" style="margin-bottom: 16px; gap: 16px;">
+                <div class="form-group" style="background: rgba(34, 197, 94, 0.08); padding: 12px; border-radius: 8px; border: 1px solid rgba(34, 197, 94, 0.2);">
+                  <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600;">
+                    <input type="checkbox" id="setting-pandit-whatsapp-enabled" checked style="width: 18px; height: 18px; accent-color: #22c55e;">
+                    <span>Allow Authorized Pandit WhatsApp Contact</span>
+                  </label>
+                  <p class="text-muted text-xs" style="margin-top: 6px; margin-left: 28px;">Kept strictly private by default; revealed only when rule below is met.</p>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" style="font-weight: 600;">WhatsApp Eligibility Rule</label>
+                  <select id="setting-pandit-whatsapp-rule" class="form-input">
+                    <option value="paid_booking_or_subscription">Paid Booking OR Active Paid Subscription/Pass</option>
+                    <option value="paid_booking_only">Confirmed Paid Booking Only</option>
+                    <option value="paid_subscription_only">Active Paid Subscription / Consultation Pass Only</option>
+                    <option value="always_off">Always Hidden (Disable WhatsApp Reveal)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 3. PLAN & CONSULTATION PRICING -->
+              <h4 style="font-size: 15px; color: var(--gold-accent-light); margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">â‚¹ Pricing, Plans &amp; Audio/Video Rates</h4>
+              <div class="two-col-grid" style="margin-bottom: 16px; gap: 16px;">
+                <div class="form-group">
+                  <label class="form-label" style="font-weight: 600;">ShaadiBanao Plus Plan Price (â‚¹)</label>
+                  <input type="number" id="setting-plus-price" class="form-input" value="2999" min="0">
+                  <small class="text-muted">3-Month Membership Plan Price</small>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="font-weight: 600;">ShaadiBanao Premium Plan Price (â‚¹)</label>
+                  <input type="number" id="setting-premium-price" class="form-input" value="4999" min="0">
+                  <small class="text-muted">6-Month Royal Spotlight Plan Price</small>
+                </div>
+              </div>
+
+              <div class="two-col-grid" style="margin-bottom: 16px; gap: 16px;">
+                <div class="form-group">
+                  <label class="form-label" style="font-weight: 600;">Audio Call Consultation Price (â‚¹)</label>
+                  <input type="number" id="setting-audio-call-price" class="form-input" value="501" min="0">
+                  <small class="text-muted">Standard charge for in-app Audio Consultation</small>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="font-weight: 600;">Video Call Consultation Price (â‚¹)</label>
+                  <input type="number" id="setting-video-call-price" class="form-input" value="1100" min="0">
+                  <small class="text-muted">Standard charge for in-app Video Consultation</small>
+                </div>
+              </div>
+
+              <div class="two-col-grid" style="margin-bottom: 24px; gap: 16px;">
+                <div class="form-group">
+                  <label class="form-label" style="font-weight: 600;">Platform Calling Commission (%)</label>
+                  <input type="number" id="setting-call-commission" class="form-input" value="15" min="0" max="100">
+                  <small class="text-muted">Platform cut on consultation calls (85% goes to Pandit)</small>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="font-weight: 600;">Default Ceremony Consultation (â‚¹)</label>
+                  <input type="number" id="setting-pandit-fee" class="form-input" value="501" min="0">
+                  <small class="text-muted">Base dakshina for general inquiries</small>
+                </div>
+              </div>
+
+              <button type="button" class="btn-primary" onclick="saveSettings()" style="width: 100%; height: 44px; font-size: 15px;">
+                ðŸ’¾ Save System Settings &amp; Rules
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: PANDIT WITHDRAWALS & PAYOUTS -->
+        <!-- ============================================== -->
+        <section id="tab-withdrawals" class="dashboard-section" style="display: none;">
+          <div class="panel-card">
+            <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="panel-title">ðŸ’¸ Pandit Withdrawals &amp; Bank Payouts</h3>
+                <p class="panel-subtitle">Review Pandit earnings payout requests, verify bank / UPI details, and approve transfers</p>
+              </div>
+              <button class="btn-primary btn-sm" onclick="loadWithdrawals()">âŸ³ Refresh Withdrawals</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Withdrawal ID</th>
+                    <th>Pandit Name</th>
+                    <th>Requested Amount</th>
+                    <th>Bank / UPI Details</th>
+                    <th>Status</th>
+                    <th>Request Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-withdrawals">
+                  <tr><td colspan="7" class="text-center py-6">Loading payout requests...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: ERROR MONITORING -->
+        <!-- ============================================== -->
+        <section id="tab-error-monitoring" class="dashboard-section" style="display: none;">
+          <div class="panel-card">
+            <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="panel-title">ðŸš¨ Application Error &amp; Incident Monitoring</h3>
+                <p class="panel-subtitle">Structured error logs, failed APIs, database exceptions, and unresolved incidents</p>
+              </div>
+              <div class="table-actions" style="display: flex; gap: 8px;">
+                <select id="error-filter-module" class="form-select" style="height: 36px; font-size: 13px;" onchange="loadErrorLogs()">
+                  <option value="all">All Modules</option>
+                  <option value="booking">Booking Service</option>
+                  <option value="payment">Payment Gateway</option>
+                  <option value="chat">Chat &amp; Socket</option>
+                  <option value="calls">Audio/Video Calling</option>
+                  <option value="database">Database</option>
+                  <option value="auth">Auth &amp; OTP</option>
+                </select>
+                <button class="btn-primary btn-sm" onclick="loadErrorLogs()">âŸ³ Refresh Errors</button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Error ID</th>
+                    <th>Module</th>
+                    <th>Error Message</th>
+                    <th>Endpoint / Method</th>
+                    <th>Severity</th>
+                    <th>Timestamp</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-error-logs">
+                  <tr><td colspan="8" class="text-center py-6">Loading error logs...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB: DATABASE MONITORING -->
+        <!-- ============================================== -->
+        <section id="tab-database-monitoring" class="dashboard-section" style="display: none;">
+          <div class="panel-card">
+            <div class="panel-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="panel-title">ðŸ—„ï¸ Real-Time MongoDB Atlas Health</h3>
+                <p class="panel-subtitle">Cluster connectivity, ping latency, and collection document metrics</p>
+              </div>
+              <button class="btn-primary btn-sm" onclick="loadDatabaseMonitoring()">âŸ³ Ping Database</button>
+            </div>
+
+            <div class="stats-grid" style="margin-bottom: 20px;">
+              <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981;">âš¡</div>
+                <div>
+                  <div class="stat-label">Ping Latency</div>
+                  <div class="stat-value" id="db-ping-latency">- ms</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6;">ðŸŒ</div>
+                <div>
+                  <div class="stat-label">Cluster Host</div>
+                  <div class="stat-value" id="db-cluster-host" style="font-size: 13px; font-family: monospace;">-</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">ðŸ“¦</div>
+                <div>
+                  <div class="stat-label">Collections Count</div>
+                  <div class="stat-value" id="db-collections-count">0</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="db-collections-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px;">
+              <!-- Dynamically populated collection counts -->
             </div>
           </div>
         </section>
@@ -1064,7 +1821,7 @@
           <h3 id="modal-applicant-name" class="modal-title">Applicant Matrimonial Biodata</h3>
           <span id="modal-applicant-badge" class="badge badge-warning">Pending Review</span>
         </div>
-        <button class="modal-close-btn" onclick="closeApplicantModal()">✕</button>
+        <button class="modal-close-btn" onclick="closeApplicantModal()">âœ•</button>
       </div>
 
       <div class="modal-body" id="modal-applicant-content">
@@ -1082,7 +1839,7 @@
     <div class="modal-container">
       <div class="modal-header">
         <h3 class="modal-title text-red">Reject User / Profile</h3>
-        <button class="modal-close-btn" onclick="closeRejectModal()">✕</button>
+        <button class="modal-close-btn" onclick="closeRejectModal()">âœ•</button>
       </div>
 
       <div class="modal-body">
@@ -1128,7 +1885,7 @@
     <div class="modal-container">
       <div class="modal-header">
         <h3 class="modal-title text-amber">Request Profile Changes</h3>
-        <button class="modal-close-btn" onclick="closeRequestChangesModal()">✕</button>
+        <button class="modal-close-btn" onclick="closeRequestChangesModal()">âœ•</button>
       </div>
 
       <div class="modal-body">
@@ -1160,7 +1917,7 @@
     <div class="modal-container modal-sm">
       <div class="modal-header">
         <h3 id="confirm-modal-title" class="modal-title">Confirm Action</h3>
-        <button class="modal-close-btn" onclick="closeConfirmModal()">✕</button>
+        <button class="modal-close-btn" onclick="closeConfirmModal()">âœ•</button>
       </div>
       <div class="modal-body">
         <p id="confirm-modal-message" class="modal-text">Are you sure you want to proceed?</p>
@@ -1176,8 +1933,8 @@
   <div id="community-post-modal" class="modal-backdrop" style="display: none;">
     <div class="modal-container">
       <div class="modal-header">
-        <h3 id="community-modal-title" class="modal-title">📸 Community Post Review</h3>
-        <button class="modal-close-btn" onclick="closeCommunityPreviewModal()">✕</button>
+        <h3 id="community-modal-title" class="modal-title">ðŸ“¸ Community Post Review</h3>
+        <button class="modal-close-btn" onclick="closeCommunityPreviewModal()">âœ•</button>
       </div>
       <div class="modal-body" id="community-modal-content">
         <!-- Injected dynamically -->
@@ -1196,7 +1953,7 @@
           <h3 id="lightbox-title" class="modal-title">Photo Preview</h3>
           <span id="lightbox-status-badge" class="badge badge-info">Photo</span>
         </div>
-        <button class="modal-close-btn" onclick="closePhotoLightbox()">✕</button>
+        <button class="modal-close-btn" onclick="closePhotoLightbox()">âœ•</button>
       </div>
       <div class="modal-body" style="text-align: center; background: #050811;">
         <img id="lightbox-img" src="" alt="Full size user photo" class="lightbox-full-img" />
